@@ -229,12 +229,12 @@ section{padding:96px 0}
 .play svg{width:24px;height:24px;fill:#fff;margin-left:4px}
 .card-video:hover .play{transform:translate(-50%,-50%) scale(1.12);background:var(--rosa)}
 /* Descrição do vídeo no formato de notificação de mensagem do iPhone */
-.card-video .info{position:relative;z-index:2;display:flex;gap:11px;align-items:flex-start;margin:-74px 10px 0;padding:11px 13px 12px;border-radius:20px;background:rgba(250,250,249,.82);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.8);box-shadow:0 12px 28px -10px rgba(0,0,0,.28);transition:transform .45s var(--mola)}
+.card-video .info{position:relative;z-index:2;display:flex;gap:11px;align-items:center;margin:-74px 10px 0;padding:11px 13px 12px;border-radius:20px;background:rgba(250,250,249,.82);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.8);box-shadow:0 12px 28px -10px rgba(0,0,0,.28);transition:transform .45s var(--mola)}
 .ios-app{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:1.25rem;line-height:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 6px rgba(0,0,0,.12)}
 .ios-corpo{flex:1;min-width:0}
 .ios-topo{display:flex;justify-content:space-between;gap:8px;font-size:.72rem;font-weight:600;color:var(--texto-2);text-transform:uppercase;letter-spacing:.03em;line-height:1.2}
 .ios-topo time{text-transform:none;letter-spacing:0;font-weight:500}
-.card-video h3{font-size:.95rem;font-weight:700;margin-top:3px;letter-spacing:-.01em;line-height:1.25}
+.card-video h3{font-size:.95rem;font-weight:700;margin-top:0;letter-spacing:-.01em;line-height:1.25}
 .card-video .contexto{font-size:.86rem;line-height:1.35;color:var(--texto);margin-top:2px}
 @media (hover:hover) and (pointer:fine){ .card-video:hover .info{transform:translateY(-6px)} }
 
@@ -262,7 +262,7 @@ section{padding:96px 0}
 .thumb .mini-play{position:absolute;top:10px;right:10px;z-index:2;width:30px;height:30px;border-radius:50%;background:rgba(255,252,247,.9);display:grid;place-items:center}
 .thumb .mini-play svg{width:12px;height:12px;fill:var(--rosa);margin-left:2px}
 /* Legenda dos vídeos no formato de notificação de mensagem do iPhone */
-.thumb .t-info{position:absolute;left:7px;right:7px;bottom:7px;z-index:2;display:flex;gap:7px;align-items:flex-start;padding:8px 9px;border-radius:14px;background:rgba(250,250,249,.84);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 20px -8px rgba(0,0,0,.35);color:var(--texto);line-height:1.2;transition:transform .45s var(--mola)}
+.thumb .t-info{position:absolute;left:7px;right:7px;bottom:7px;z-index:2;display:flex;gap:7px;align-items:center;padding:8px 9px;border-radius:14px;background:rgba(250,250,249,.84);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 20px -8px rgba(0,0,0,.35);color:var(--texto);line-height:1.2;transition:transform .45s var(--mola)}
 .thumb .t-info .ios-app{width:26px;height:26px;border-radius:7px;font-size:.9rem}
 .thumb .t-corpo{flex:1;min-width:0}
 .thumb .ios-topo{font-size:.56rem}
@@ -1262,10 +1262,12 @@ const nichos = [
    A tradução de categoria e produto fica na lista "termosEmIngles", mais abaixo. */
 const videos = [
   /* BELEZA */
+  { nicho: "beleza", categoria: "Haircare", marca: "Pantene",  produto: "Problema x solução",     link: "https://youtube.com/shorts/bPLnn1UgoYc" },
+  { nicho: "beleza", categoria: "Haircare", marca: "Eudora",   produto: "Cabelos",                link: "https://youtube.com/shorts/pEPI7L7Gc6c" },
   { nicho: "beleza", categoria: "Haircare", marca: "L’Oréal",  produto: "Finalização",            link: "https://youtube.com/shorts/uFUFWKUoUfc" },
+  { nicho: "beleza", categoria: "Haircare", marca: "Pantene",  produto: "Day after",              link: "https://youtube.com/shorts/HgSU8cHRsCY" },
   { nicho: "beleza", categoria: "Haircare", marca: "Arvensis", produto: "Cabelos",                link: "https://youtube.com/shorts/b0d1a7PBOhU" },
   { nicho: "beleza", categoria: "Haircare", marca: "Dove",     produto: "Cabelos",                link: "https://youtube.com/shorts/dc1VKvnPzG0" },
-  { nicho: "beleza", categoria: "Haircare", marca: "Eudora",   produto: "Cabelos",                link: "https://youtube.com/shorts/pEPI7L7Gc6c" },
   { nicho: "beleza", categoria: "Bodycare", marca: "Dove",     produto: "Óleo sérum corporal",    link: "https://youtube.com/shorts/kTGDmgkuPlM" },
   { nicho: "beleza", categoria: "Bodycare", marca: "Dove",     produto: "Óleo sérum corporal",    link: "https://youtube.com/shorts/2tDTWOUjDoM" },
   { nicho: "beleza", categoria: "Bodycare", marca: "Dove",     produto: "Desodorante",            link: "https://youtube.com/shorts/3D3aVYfw3KA" },
@@ -1399,7 +1401,7 @@ const emojiCategoria = {
    Se adicionar uma palavra nova em português, coloque a tradução aqui. */
 const termosEmIngles = {
   "Roupas": "Clothing", "Bolsas e acessórios": "Bags & accessories", "Suplementos": "Supplements", "Roupas fitness": "Activewear",
-  "Finalização": "Hair styling", "Cabelos": "Hair", "Óleo sérum corporal": "Body oil serum", "Desodorante": "Deodorant",
+  "Finalização": "Hair styling", "Problema x solução": "Problem vs. solution", "Day after": "Day after", "Cabelos": "Hair", "Óleo sérum corporal": "Body oil serum", "Desodorante": "Deodorant",
   "Protetor solar com cor": "Tinted sunscreen", "Hidratante": "Moisturizer", "Esfoliante": "Exfoliator",
   "Vestido": "Dress", "Casacos": "Coats", "Bolsas": "Bags", "Acessórios": "Accessories",
   "Creatina": "Creatine", "Macaquinho": "Romper", "Aplicativo e serviço": "App and service",
@@ -1656,7 +1658,6 @@ function desenharTudo() {
       <div class="info notificacao-ios">
         <span class="ios-app ${d.cor || "c-rosa"}" aria-hidden="true">${d.emoji || "💌"}</span>
         <div class="ios-corpo">
-          <p class="ios-topo" aria-hidden="true"><span>${tr("Mensagens", "Messages")}</span><time>${tr("agora", "now")}</time></p>
           <h3>${esc(campo(d, "titulo"))}</h3>
           <p class="contexto">${esc(campo(d, "contexto"))}</p>
         </div>
@@ -1680,7 +1681,7 @@ function desenharTudo() {
         <span class="mini-play" aria-hidden="true">${iconePlay}</span>
         <span class="t-info" aria-hidden="true">
           <span class="ios-app ${n.cor}">${emojiCategoria[v.categoria] || n.emoji}</span>
-          <span class="t-corpo"><span class="ios-topo"><span>${tr("Mensagens", "Messages")}</span><time>${tr("agora", "now")}</time></span><b>${esc(titulo)}</b><span class="t-sub">${esc(sub)}</span></span>
+          <span class="t-corpo"><b>${esc(titulo)}</b><span class="t-sub">${esc(sub)}</span></span>
         </span>
       </a></li>`;
     };
