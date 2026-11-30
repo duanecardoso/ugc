@@ -707,11 +707,6 @@ section{padding:96px 0}
    Paleta de Natal: bordô #8e1b2a, verde pinheiro #3f5a45, dourado #c9a24a
    ===================================================================== */
 :root{--bordo:#8e1b2a;--pinheiro:#3f5a45;--ouro:#c9a24a}
-/* faixa do topo em verde pinheiro suave */
-.faixa-bf{background:#a9c4a8;color:var(--texto)}
-.faixa-bf .bf-extra{opacity:.8}
-.bf-selo{background:var(--texto);color:#fff;letter-spacing:.16em}
-.bf-link{color:var(--texto)}
 /* neve: floquinhos claros e discretos */
 .capa .capa-grade{z-index:1}
 .neve{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -719,9 +714,9 @@ section{padding:96px 0}
 .neve i:nth-child(3n){color:#d9c08a;opacity:.6}
 @keyframes nevar{to{transform:translate3d(var(--vento,20px),110vh,0) rotate(180deg)}}
 /* guirlanda de pinheiro com lacinhos bordô, logo abaixo do menu */
-.guirlanda{position:absolute;left:0;right:0;top:calc(var(--faixa-bf) + 66px);height:40px;z-index:2;pointer-events:none}
+.guirlanda{position:absolute;left:0;right:0;top:calc(var(--faixa-bf) + 60px);height:60px;z-index:2;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.12))}
 .guirlanda svg{width:100%;height:100%;display:block}
-.pendentes{position:absolute;left:0;right:0;top:calc(var(--faixa-bf) + 84px);height:120px;z-index:2;pointer-events:none}
+.pendentes{position:absolute;left:0;right:0;top:calc(var(--faixa-bf) + 90px);height:120px;z-index:2;pointer-events:none}
 .pend{position:absolute;top:0;width:1.5px;background:var(--ouro);transform-origin:top center;animation:balancar 5s ease-in-out infinite}
 .pend::after{content:"";position:absolute;left:50%;bottom:-20px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.85) 0 2px,transparent 3px),radial-gradient(circle at 35% 35%,#c23a4c,var(--bordo) 65%,#5e0f1a);box-shadow:0 5px 10px -4px rgba(0,0,0,.35)}
 .pend::before{content:"";position:absolute;left:50%;bottom:0;width:8px;height:5px;margin-left:-4px;border-radius:2px;background:var(--ouro);z-index:1}
@@ -733,11 +728,11 @@ section{padding:96px 0}
 /* laços bordô */
 .laco{position:absolute;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2));pointer-events:none}
 .janela{overflow:visible}
-.laco-foto{top:-30px;left:50%;width:74px;margin-left:-37px;z-index:5}
-.laco-cartao{top:-28px;left:50%;width:70px;margin-left:-35px;z-index:3}
+.laco-foto{top:-40px;left:50%;width:96px;margin-left:-48px;z-index:5}
+.laco-cartao{top:-40px;left:50%;width:92px;margin-left:-46px;z-index:3}
 #contato .alerta{overflow:visible}
 .botao-laco{position:relative;display:inline-flex}
-.laco-mini{top:-14px;right:-10px;width:34px;transform:rotate(14deg)}
+.laco-mini{top:-18px;right:-14px;width:44px;transform:rotate(14deg)}
 @media (max-width:560px){ .botao-laco{flex:1 1 140px} .botao-laco .botao{flex:1} }
 /* presentinho no canto da foto */
 .raminho{position:absolute;left:3%;bottom:4%;z-index:4;font-size:2.1rem;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2));transform:rotate(-10deg)}
@@ -747,8 +742,18 @@ section{padding:96px 0}
 .faixa-trilho li::before{content:"";position:absolute;top:-11px;left:50%;width:14px;height:10px;margin-left:-7px;border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,#9c7a2c,#e8cf8a,#9c7a2c);z-index:1}
 .faixa-trilho li::after{content:"";position:absolute;top:-18px;left:50%;width:8px;height:8px;margin-left:-5px;border:1.5px solid var(--ouro);border-radius:50%}
 /* fita bordô com laço no fim dos depoimentos */
-.fita-natal{position:relative;height:14px;margin-top:64px;background:linear-gradient(var(--bordo),#a3263a 50%,var(--bordo))}
-.laco-fita{left:50%;top:-34px;width:92px;margin-left:-46px}
+.fita-natal{position:relative;height:18px;margin-top:72px;background:linear-gradient(#6e1222,#9a1f33 22%,#c03449 45%,#9a1f33 70%,#6e1222);box-shadow:0 4px 10px -4px rgba(110,18,34,.5)}
+.fita-natal::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:rgba(240,138,152,.45)}
+.laco-fita{left:50%;top:-44px;width:124px;margin-left:-62px}
+/* árvore no Sobre e presentes nos Serviços */
+#fotos,#servicos{position:relative;overflow:hidden}
+#fotos > .container,#servicos > .container{position:relative;z-index:1}
+.arvore-natal{position:absolute;right:max(16px,calc(50% - 560px));top:40px;width:150px;opacity:.95;filter:drop-shadow(0 12px 16px rgba(0,0,0,.12));z-index:0;pointer-events:none}
+.presentes-natal{position:absolute;right:calc(max(16px,calc(50% - 560px)) + 210px);top:220px;width:170px;z-index:0;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.1))}
+@media (max-width:1100px){ .presentes-natal{display:none} }
+@media (max-width:860px){ .arvore-natal{width:90px;top:60px;opacity:.9} }
+/* fundo com floquinhos bem suaves nas seções */
+#destaques,#trabalhos,#fotos,#numeros,#contato{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill='none' stroke='%23e8ebee' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M40 30v20M30 40h20M33 33l14 14M47 33L33 47'/%3E%3Cpath d='M190 120v14M183 127h14M185 122l10 10M195 122l-10 10'/%3E%3Cpath d='M90 210v16M82 218h16M84 212l12 12M96 212l-12 12'/%3E%3C/g%3E%3C/svg%3E")}
 @media (prefers-reduced-motion:reduce){ .neve{display:none} .pend{animation:none} }
 
 /* Quem prefere menos movimento: sem animações */
@@ -819,18 +824,17 @@ section{padding:96px 0}
       <!-- APRESENTAÇÃO (até 3 linhas) -->
       <p class="bio" data-i18n="bio"><strong>UGC creator de conversão.</strong> Do primeiro segundo à decisão de compra, cada detalhe pensado para conectar, envolver e converter.</p>
       <div class="acoes">
-        <span class="botao-laco"><a class="botao botao-principal" href="#contato" data-i18n="bt-falar">Falar comigo</a><svg class="laco laco-mini" viewBox="0 0 80 56" aria-hidden="true"><path d="M40 26C30 10 9 6 9 19s21 11 31 7z" fill="#8e1b2a"/><path d="M40 26c10-16 31-20 31-7S50 30 40 26z" fill="#8e1b2a"/><path d="M40 26C32 15 18 12 17 18M40 26c8-11 22-14 23-8" fill="none" stroke="#5e0f1a" stroke-width="1.6"/><path d="M40 26 29 52l7-2 4 6zM40 26l11 26-7-2-4 6z" fill="#741522"/><rect x="34" y="20" width="12" height="12" rx="4" fill="#a3263a"/></svg></span><!-- NATAL: lacinho no botão -->
+        <span class="botao-laco"><a class="botao botao-principal" href="#contato" data-i18n="bt-falar">Falar comigo</a><svg class="laco laco-mini" viewBox="0 0 120 96" aria-hidden="true"><defs><linearGradient id="la0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c03449"/><stop offset=".55" stop-color="#9a1f33"/><stop offset="1" stop-color="#6e1222"/></linearGradient><linearGradient id="lb0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a1a2c"/><stop offset="1" stop-color="#5a0d1a"/></linearGradient><linearGradient id="lc0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4495d"/><stop offset="1" stop-color="#8e1b2a"/></linearGradient></defs><path d="M55 50 C50 64 42 76 33 92 L44 87 L49 96 C56 80 60 66 61 52Z" fill="url(#lb0)"/><path d="M65 50 C70 64 78 76 87 92 L76 87 L71 96 C64 80 60 66 59 52Z" fill="url(#lb0)"/><path d="M58 44 C46 22 26 8 13 14 C3 19 4 38 14 47 C26 57 46 52 58 48Z" fill="url(#la0)"/><path d="M62 44 C74 22 94 8 107 14 C117 19 116 38 106 47 C94 57 74 52 62 48Z" fill="url(#la0)"/><path d="M58 45 C46 33 30 26 20 28 C28 33 42 40 57 48Z" fill="#5e0f1a" opacity=".55"/><path d="M62 45 C74 33 90 26 100 28 C92 33 78 40 63 48Z" fill="#5e0f1a" opacity=".55"/><path d="M16 18 C26 13 40 20 50 32" fill="none" stroke="#e9707f" stroke-width="2" stroke-linecap="round" opacity=".7"/><path d="M104 18 C94 13 80 20 70 32" fill="none" stroke="#e9707f" stroke-width="2" stroke-linecap="round" opacity=".7"/><rect x="51" y="36" width="18" height="18" rx="6" fill="url(#lc0)"/><path d="M54 40 C58 38 62 38 66 40" fill="none" stroke="#f08a98" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></svg></span><!-- NATAL: lacinho no botão -->
         <a class="botao botao-claro" href="#trabalhos" data-i18n="bt-trabalhos">Ver os trabalhos</a>
       </div>
     </div>
 
     <div class="palco">
       <span class="app flutua f1 c-manteiga" aria-hidden="true">🎬</span>
-      <span class="app flutua f2 c-rosa-claro" aria-hidden="true">💄</span>
       <span class="app flutua f3 c-branco" aria-hidden="true">✨</span>
       <span class="selo" aria-hidden="true">UGC<br>creator</span>
       <figure class="janela" style="margin:0">
-        <svg class="laco laco-foto" viewBox="0 0 80 56" aria-hidden="true"><path d="M40 26C30 10 9 6 9 19s21 11 31 7z" fill="#8e1b2a"/><path d="M40 26c10-16 31-20 31-7S50 30 40 26z" fill="#8e1b2a"/><path d="M40 26C32 15 18 12 17 18M40 26c8-11 22-14 23-8" fill="none" stroke="#5e0f1a" stroke-width="1.6"/><path d="M40 26 29 52l7-2 4 6zM40 26l11 26-7-2-4 6z" fill="#741522"/><rect x="34" y="20" width="12" height="12" rx="4" fill="#a3263a"/></svg><!-- NATAL: laço na foto -->
+        <svg class="laco laco-foto" viewBox="0 0 120 96" aria-hidden="true"><defs><linearGradient id="la1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c03449"/><stop offset=".55" stop-color="#9a1f33"/><stop offset="1" stop-color="#6e1222"/></linearGradient><linearGradient id="lb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a1a2c"/><stop offset="1" stop-color="#5a0d1a"/></linearGradient><linearGradient id="lc1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4495d"/><stop offset="1" stop-color="#8e1b2a"/></linearGradient></defs><path d="M55 50 C50 64 42 76 33 92 L44 87 L49 96 C56 80 60 66 61 52Z" fill="url(#lb1)"/><path d="M65 50 C70 64 78 76 87 92 L76 87 L71 96 C64 80 60 66 59 52Z" fill="url(#lb1)"/><path d="M58 44 C46 22 26 8 13 14 C3 19 4 38 14 47 C26 57 46 52 58 48Z" fill="url(#la1)"/><path d="M62 44 C74 22 94 8 107 14 C117 19 116 38 106 47 C94 57 74 52 62 48Z" fill="url(#la1)"/><path d="M58 45 C46 33 30 26 20 28 C28 33 42 40 57 48Z" fill="#5e0f1a" opacity=".55"/><path d="M62 45 C74 33 90 26 100 28 C92 33 78 40 63 48Z" fill="#5e0f1a" opacity=".55"/><path d="M16 18 C26 13 40 20 50 32" fill="none" stroke="#e9707f" stroke-width="2" stroke-linecap="round" opacity=".7"/><path d="M104 18 C94 13 80 20 70 32" fill="none" stroke="#e9707f" stroke-width="2" stroke-linecap="round" opacity=".7"/><rect x="51" y="36" width="18" height="18" rx="6" fill="url(#lc1)"/><path d="M54 40 C58 38 62 38 66 40" fill="none" stroke="#f08a98" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></svg><!-- NATAL: laço na foto -->
         <div class="janela-barra" aria-hidden="true"><i style="background:#d74f73"></i><i style="background:#f8e7a2"></i><i style="background:#ce96a5"></i><b>duane.jpg</b></div>
         <div class="janela-foto">
           <!-- FOTO DA CAPA: arquivo fotos/capa-hd.webp (vertical 4:5, 900x1125). Para trocar, substitua o arquivo mantendo o nome. -->
@@ -923,6 +927,16 @@ section{padding:96px 0}
 
 <!-- ===================== FOTOS UGC ===================== -->
 <section id="fotos" aria-labelledby="titulo-fotos">
+  <svg class="arvore-natal" viewBox="0 0 200 300" aria-hidden="true"><!-- NATAL: árvore -->
+  <defs><linearGradient id="av1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b6e52"/><stop offset="1" stop-color="#24382b"/></linearGradient></defs>
+  <rect x="92" y="250" width="16" height="26" rx="3" fill="#7a5a44"/>
+  <path d="M100 20C88 60 60 90 40 110c20 0 34-4 44-8-14 26-40 52-62 70 24 2 44-4 58-10-16 30-46 58-70 76 40 6 90 6 180 0-24-18-54-46-70-76 14 6 34 12 58 10-22-18-48-44-62-70 10 4 24 8 44 8C140 90 112 60 100 20z" fill="url(#av1)"/>
+  <path d="M58 110c26 14 58 14 84 0M40 178c38 18 82 18 120 0M24 250c50 20 102 20 152 0" fill="none" stroke="#d9b35a" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
+  <g fill="#9a1f33"><circle cx="72" cy="128" r="6"/><circle cx="130" cy="140" r="6"/><circle cx="92" cy="196" r="7"/><circle cx="58" cy="228" r="7"/><circle cx="150" cy="214" r="7"/></g>
+  <g fill="#d9b35a"><circle cx="108" cy="112" r="5"/><circle cx="64" cy="176" r="6"/><circle cx="136" cy="182" r="6"/><circle cx="112" cy="238" r="7"/></g>
+  <g fill="#f3e3e6"><circle cx="86" cy="150" r="4"/><circle cx="118" cy="208" r="5"/><circle cx="150" cy="256" r="5"/></g>
+  <path d="M100 2l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#e2bf62" stroke="#a8842e" stroke-width="1.2"/>
+</svg>
   <div class="container">
     <div class="titulo-secao revelar">
       <span class="rotulo-sec" data-i18n="fotos-rot">Fotos</span>
@@ -936,6 +950,15 @@ section{padding:96px 0}
 
 <!-- ===================== 5. COMO EU TE AJUDO ===================== -->
 <section id="servicos" aria-labelledby="titulo-servicos">
+  <svg class="presentes-natal" viewBox="0 0 220 150" aria-hidden="true"><!-- NATAL: presentes -->
+  <rect x="10" y="62" width="96" height="84" rx="4" fill="#f4e6df"/><rect x="10" y="54" width="96" height="20" rx="3" fill="#ead6cc"/>
+  <rect x="52" y="54" width="12" height="92" fill="#9a1f33"/><rect x="10" y="94" width="96" height="10" fill="#9a1f33" opacity=".9"/>
+  <path d="M58 54C46 36 26 32 28 44s22 10 30 10zM58 54c12-18 32-22 30-10s-22 10-30 10z" fill="#9a1f33"/>
+  <rect x="112" y="86" width="72" height="60" rx="4" fill="#d9a7b1"/><rect x="112" y="78" width="72" height="16" rx="3" fill="#cb95a0"/>
+  <rect x="142" y="78" width="10" height="68" fill="#d9b35a"/>
+  <path d="M147 78c-9-13-24-16-22-7s16 7 22 7zM147 78c9-13 24-16 22-7s-16 7-22 7z" fill="#d9b35a"/>
+  <rect x="160" y="112" width="52" height="34" rx="3" fill="#fbf6ee" stroke="#ead6cc"/><rect x="182" y="112" width="8" height="34" fill="#9a1f33"/>
+</svg>
   <div class="container">
     <div class="servicos-topo">
       <div class="titulo-secao revelar">
@@ -995,7 +1018,7 @@ section{padding:96px 0}
     <h3 class="subtitulo revelar" data-i18n="sub-marcas">O que dizem as marcas</h3>
     <div class="notificacoes" id="depoimentos"></div>
   </div>
-  <div class="fita-natal" aria-hidden="true"><svg class="laco laco-fita" viewBox="0 0 80 56" aria-hidden="true"><path d="M40 26C30 10 9 6 9 19s21 11 31 7z" fill="#8e1b2a"/><path d="M40 26c10-16 31-20 31-7S50 30 40 26z" fill="#8e1b2a"/><path d="M40 26C32 15 18 12 17 18M40 26c8-11 22-14 23-8" fill="none" stroke="#5e0f1a" stroke-width="1.6"/><path d="M40 26 29 52l7-2 4 6zM40 26l11 26-7-2-4 6z" fill="#741522"/><rect x="34" y="20" width="12" height="12" rx="4" fill="#a3263a"/></svg></div><!-- NATAL: fita com laço -->
+  <div class="fita-natal" aria-hidden="true"><svg class="laco laco-fita" viewBox="0 0 120 96" aria-hidden="true"><defs><linearGradient id="la2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c03449"/><stop offset=".55" stop-color="#9a1f33"/><stop offset="1" stop-color="#6e1222"/></linearGradient><linearGradient id="lb2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a1a2c"/><stop offset="1" stop-color="#5a0d1a"/></linearGradient><linearGradient id="lc2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4495d"/><stop offset="1" stop-color="#8e1b2a"/></linearGradient></defs><path d="M55 50 C50 64 42 76 33 92 L44 87 L49 96 C56 80 60 66 61 52Z" fill="url(#lb2)"/><path d="M65 50 C70 64 78 76 87 92 L76 87 L71 96 C64 80 60 66 59 52Z" fill="url(#lb2)"/><path d="M58 44 C46 22 26 8 13 14 C3 19 4 38 14 47 C26 57 46 52 58 48Z" fill="url(#la2)"/><path d="M62 44 C74 22 94 8 107 14 C117 19 116 38 106 47 C94 57 74 52 62 48Z" fill="url(#la2)"/><path d="M58 45 C46 33 30 26 20 28 C28 33 42 40 57 48Z" fill="#5e0f1a" opacity=".55"/><path d="M62 45 C74 33 90 26 100 28 C92 33 78 40 63 48Z" fill="#5e0f1a" opacity=".55"/><path d="M16 18 C26 13 40 20 50 32" fill="none" stroke="#e9707f" stroke-width="2" stroke-linecap="round" opacity=".7"/><path d="M104 18 C94 13 80 20 70 32" fill="none" stroke="#e9707f" stroke-width="2" stroke-linecap="round" opacity=".7"/><rect x="51" y="36" width="18" height="18" rx="6" fill="url(#lc2)"/><path d="M54 40 C58 38 62 38 66 40" fill="none" stroke="#f08a98" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></svg></div><!-- NATAL: fita com laço -->
 </section>
 
 <!-- ===================== 7. BORA CRIAR JUNTOS ===================== -->
@@ -1008,7 +1031,7 @@ section{padding:96px 0}
     </div>
     <div class="contato-grade">
       <div class="alerta revelar">
-        <svg class="laco laco-cartao" viewBox="0 0 80 56" aria-hidden="true"><path d="M40 26C30 10 9 6 9 19s21 11 31 7z" fill="#8e1b2a"/><path d="M40 26c10-16 31-20 31-7S50 30 40 26z" fill="#8e1b2a"/><path d="M40 26C32 15 18 12 17 18M40 26c8-11 22-14 23-8" fill="none" stroke="#5e0f1a" stroke-width="1.6"/><path d="M40 26 29 52l7-2 4 6zM40 26l11 26-7-2-4 6z" fill="#741522"/><rect x="34" y="20" width="12" height="12" rx="4" fill="#a3263a"/></svg><!-- NATAL: laço no formulário -->
+        <svg class="laco laco-cartao" viewBox="0 0 120 96" aria-hidden="true"><defs><linearGradient id="la3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c03449"/><stop offset=".55" stop-color="#9a1f33"/><stop offset="1" stop-color="#6e1222"/></linearGradient><linearGradient id="lb3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a1a2c"/><stop offset="1" stop-color="#5a0d1a"/></linearGradient><linearGradient id="lc3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4495d"/><stop offset="1" stop-color="#8e1b2a"/></linearGradient></defs><path d="M55 50 C50 64 42 76 33 92 L44 87 L49 96 C56 80 60 66 61 52Z" fill="url(#lb3)"/><path d="M65 50 C70 64 78 76 87 92 L76 87 L71 96 C64 80 60 66 59 52Z" fill="url(#lb3)"/><path d="M58 44 C46 22 26 8 13 14 C3 19 4 38 14 47 C26 57 46 52 58 48Z" fill="url(#la3)"/><path d="M62 44 C74 22 94 8 107 14 C117 19 116 38 106 47 C94 57 74 52 62 48Z" fill="url(#la3)"/><path d="M58 45 C46 33 30 26 20 28 C28 33 42 40 57 48Z" fill="#5e0f1a" opacity=".55"/><path d="M62 45 C74 33 90 26 100 28 C92 33 78 40 63 48Z" fill="#5e0f1a" opacity=".55"/><path d="M16 18 C26 13 40 20 50 32" fill="none" stroke="#e9707f" stroke-width="2" stroke-linecap="round" opacity=".7"/><path d="M104 18 C94 13 80 20 70 32" fill="none" stroke="#e9707f" stroke-width="2" stroke-linecap="round" opacity=".7"/><rect x="51" y="36" width="18" height="18" rx="6" fill="url(#lc3)"/><path d="M54 40 C58 38 62 38 66 40" fill="none" stroke="#f08a98" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></svg><!-- NATAL: laço no formulário -->
         <!-- Ao enviar, este formulário abre o WhatsApp da Duane com nome, e-mail e mensagem já escritos
              (número em "whatsappNumero" no script). Se quiser receber também por e-mail,
              coloque o endereço do seu Formspree (ou similar) no atributo action abaixo. -->
@@ -2183,7 +2206,7 @@ if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reduzirM
   /* capa: foto, notificações e adesivos se movem em camadas conforme o mouse */
   const capa = document.querySelector(".capa");
   const camadas = [
-    [".janela", 10], [".notifs", 22], [".post-it", 30], [".selo", 26], [".flutua.f1", 36], [".flutua.f2", 18], [".flutua.f3", 40]
+    [".janela", 10], [".notifs", 22], [".post-it", 30], [".selo", 26], [".flutua.f1", 36], [".flutua.f3", 40]
   ].map(([sel, forca]) => [document.querySelector(sel), forca]).filter(([el]) => el);
   let pedido = null;
   capa.addEventListener("pointermove", e => {
@@ -2212,18 +2235,32 @@ gradeDestaques.addEventListener("scroll", () => {
 (function natal() {
   const g = document.getElementById("guirlanda");
   if (g) {
-    const largura = 1200, passo = 22, partes = [];
-    for (let x = -10; x < largura + 10; x += passo) {
-      const y = 14 + Math.sin(x / 70) * 3;
-      for (let k = 0; k < 5; k++) {
-        const a = (k * 72 + x * 3) * Math.PI / 180, c = 13 + (k % 2) * 4;
-        partes.push(`<path d="M${x} ${y.toFixed(1)}l${(Math.cos(a) * c).toFixed(1)} ${(Math.sin(a) * c * .55).toFixed(1)}" stroke="${k % 2 ? "#4d6b53" : "#2f4636"}" stroke-width="2.2" stroke-linecap="round"/>`);
+    let semente = 7;
+    const aleatorio = () => { semente = (semente * 9301 + 49297) % 233280; return semente / 233280; };
+    const L = 1400, H = 60, verdes = ["#24382b", "#2f4a37", "#3c5c44", "#4b6e52", "#5d8063"], pecas = [], frutas = [], lacos = [];
+    const curva = x => 22 + Math.sin(x / 175 * Math.PI) * 5;
+    for (let camada = 0; camada < 3; camada++) {
+      for (let x = -20; x < L + 20; x += 7) {
+        const y = curva(x) + (aleatorio() - .5) * 6;
+        const qtd = 3 + Math.floor(aleatorio() * 3);
+        for (let k = 0; k < qtd; k++) {
+          const ang = (aleatorio() * 360) * Math.PI / 180, comp = 7 + aleatorio() * 10 - camada * 2;
+          const x2 = x + Math.cos(ang) * comp, y2 = y + Math.sin(ang) * comp * .6;
+          pecas.push(`<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${verdes[Math.min(4, camada + Math.floor(aleatorio() * 3))]}" stroke-width="${(1.6 - camada * .3).toFixed(1)}" stroke-linecap="round"/>`);
+        }
       }
-      if ((x / passo) % 3 === 1) partes.push(`<circle cx="${x + 4}" cy="${(y + 5).toFixed(1)}" r="2.6" fill="#a3263a"/><circle cx="${x + 8}" cy="${(y + 2).toFixed(1)}" r="2.2" fill="#8e1b2a"/>`);
     }
-    const lacos = [];
-    for (let x = 60; x < largura; x += 210) lacos.push(`<g transform="translate(${x} 8) scale(.42)"><path d="M40 26C30 10 9 6 9 19s21 11 31 7zM40 26c10-16 31-20 31-7S50 30 40 26z" fill="#8e1b2a"/><path d="M40 26 29 52l7-2 4 6zM40 26l11 26-7-2-4 6z" fill="#741522"/><rect x="34" y="20" width="12" height="12" rx="4" fill="#a3263a"/></g>`);
-    g.innerHTML = `<svg viewBox="0 0 ${largura} 40" preserveAspectRatio="none">${partes.join("")}${lacos.join("")}</svg>`;
+    for (let x = 30; x < L; x += 48 + aleatorio() * 30) {
+      const y = curva(x) + 3;
+      for (let k = 0; k < 3; k++) {
+        const cx = x + (k - 1) * 4.5, cy = y + (k === 1 ? -3 : 1);
+        frutas.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.3" fill="#9a1f33"/><circle cx="${(cx - 1).toFixed(1)}" cy="${(cy - 1.2).toFixed(1)}" r="1" fill="#f3a0ab"/>`);
+      }
+    }
+    for (let x = 100; x < L; x += 260) {
+      lacos.push(`<g transform="translate(${x - 21} 6) scale(.35)"><path d="M58 44C46 22 26 8 13 14 3 19 4 38 14 47c12 10 32 5 44 1zM62 44c12-22 32-36 45-30 10 5 9 24-1 33-12 10-32 5-44 1z" fill="#9a1f33"/><path d="M55 50C50 64 42 76 33 92l11-5 5 9c7-16 11-30 12-44zM65 50c5 14 13 26 22 42l-11-5-5 9c-7-16-11-30-12-44z" fill="#6e1222"/><path d="M58 45C46 33 30 26 20 28c8 5 22 12 37 20zM62 45c12-12 28-19 38-17-8 5-22 12-37 20z" fill="#5e0f1a" opacity=".6"/><rect x="51" y="36" width="18" height="18" rx="6" fill="#b52b40"/></g>`);
+    }
+    g.innerHTML = `<svg viewBox="0 0 ${L} ${H}" preserveAspectRatio="xMidYMin slice">${pecas.join("")}${frutas.join("")}${lacos.join("")}</svg>`;
   }
   const neve = document.getElementById("neve");
   if (!neve || reduzirMovimento) return;
