@@ -700,36 +700,56 @@ section{padding:96px 0}
 .logo-conversa{overflow:hidden;padding:0;background:#fff;border-radius:50%}
 .logo-conversa img{width:100%;height:100%;object-fit:cover}
 
+
 /* =====================================================================
-   NATAL (para tirar a decoração depois, apague este bloco e os trechos
-   marcados com "NATAL" no HTML; os textos antigos estão nos comentários)
+   NATAL (para tirar depois: apague este bloco e os trechos marcados com
+   "NATAL" no HTML e no script)
+   Paleta de Natal: bordô #8e1b2a, verde pinheiro #3f5a45, dourado #c9a24a
    ===================================================================== */
-/* 1. neve na capa */
+:root{--bordo:#8e1b2a;--pinheiro:#3f5a45;--ouro:#c9a24a}
+/* faixa do topo em verde pinheiro suave */
+.faixa-bf{background:#a9c4a8;color:var(--texto)}
+.faixa-bf .bf-extra{opacity:.8}
+.bf-selo{background:var(--texto);color:#fff;letter-spacing:.16em}
+.bf-link{color:var(--texto)}
+/* neve: floquinhos claros e discretos */
 .capa .capa-grade{z-index:1}
 .neve{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.neve i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(206,150,165,.35),0 1px 4px rgba(0,0,0,.18);opacity:.95;animation:nevar linear infinite}
-.neve i:nth-child(3n){background:var(--manteiga);box-shadow:0 1px 4px rgba(0,0,0,.12)}
-.neve i:nth-child(4n){background:var(--rosa-claro);box-shadow:none;opacity:.7}
-@keyframes nevar{to{transform:translate3d(var(--vento,20px),110vh,0)}}
-/* 2. gorrinho no selo */
-.selo{overflow:visible}
-.gorro{position:absolute;top:-30px;left:14px;width:62px;transform:rotate(-14deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
-/* 3. cordão de luzinhas embaixo do menu */
-.luzinhas{position:absolute;left:40px;right:40px;top:58px;height:26px;display:flex;justify-content:space-between;pointer-events:none;z-index:2}
-.luzinhas::before{content:"";position:absolute;left:0;right:0;top:2px;height:14px;border-bottom:1.5px solid rgba(22,22,22,.35);border-radius:0 0 50% 50%/0 0 100% 100%}
-.luzinhas span{position:relative;width:9px;height:13px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:var(--y,8px);background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:piscar-luz 2.6s ease-in-out infinite;animation-delay:var(--d)}
-.luzinhas span::before{content:"";position:absolute;top:-4px;left:2px;width:5px;height:5px;border-radius:2px;background:#3a3a3a}
-@keyframes piscar-luz{50%{opacity:.35;box-shadow:0 0 2px 0 var(--c)}}
-@media (max-width:860px){ .luzinhas{left:24px;right:24px} .luzinhas span:nth-child(n+11){display:none} }
-/* 6. laço de presente no cartão de contato */
+.neve i{position:absolute;top:-20px;font-style:normal;line-height:1;color:#c9d3dc;opacity:.75;animation:nevar linear infinite}
+.neve i:nth-child(3n){color:#d9c08a;opacity:.6}
+@keyframes nevar{to{transform:translate3d(var(--vento,20px),110vh,0) rotate(180deg)}}
+/* guirlanda de pinheiro com lacinhos bordô, logo abaixo do menu */
+.guirlanda{position:absolute;left:0;right:0;top:calc(var(--faixa-bf) + 66px);height:40px;z-index:2;pointer-events:none}
+.guirlanda svg{width:100%;height:100%;display:block}
+.pendentes{position:absolute;left:0;right:0;top:calc(var(--faixa-bf) + 84px);height:120px;z-index:2;pointer-events:none}
+.pend{position:absolute;top:0;width:1.5px;background:var(--ouro);transform-origin:top center;animation:balancar 5s ease-in-out infinite}
+.pend::after{content:"";position:absolute;left:50%;bottom:-20px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.85) 0 2px,transparent 3px),radial-gradient(circle at 35% 35%,#c23a4c,var(--bordo) 65%,#5e0f1a);box-shadow:0 5px 10px -4px rgba(0,0,0,.35)}
+.pend::before{content:"";position:absolute;left:50%;bottom:0;width:8px;height:5px;margin-left:-4px;border-radius:2px;background:var(--ouro);z-index:1}
+.pend.p2::after{background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.85) 0 2px,transparent 3px),radial-gradient(circle at 35% 35%,#e8cf8a,var(--ouro) 65%,#8a6a22)}
+.pend.p4::after{background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.85) 0 2px,transparent 3px),radial-gradient(circle at 35% 35%,#6f8f76,var(--pinheiro) 65%,#24352a)}
+.p1{left:2.5%;height:62px}.p2{left:5%;height:36px;animation-delay:-1.6s}.p3{right:2.5%;height:70px;animation-delay:-.8s}.p4{right:5%;height:40px;animation-delay:-2.4s}
+@keyframes balancar{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
+@media (max-width:860px){ .p2,.p4{display:none} .p1{left:4%;height:40px} .p3{right:4%;height:46px} }
+/* laços bordô */
+.laco{position:absolute;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2));pointer-events:none}
+.janela{overflow:visible}
+.laco-foto{top:-30px;left:50%;width:74px;margin-left:-37px;z-index:5}
+.laco-cartao{top:-28px;left:50%;width:70px;margin-left:-35px;z-index:3}
 #contato .alerta{overflow:visible}
-.laco{position:absolute;top:-26px;right:26px;width:74px;z-index:3;transform:rotate(8deg);filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
-#contato .alerta::before{content:"";position:absolute;top:0;bottom:0;right:62px;width:12px;background:rgba(215,79,115,.12);pointer-events:none;border-radius:2px}
-/* 7. cursor com estrelinha nos links */
-@media (hover:hover) and (pointer:fine){
-  a,button,label,.thumb,.foto-ugc,.card-video,.seg,[role="button"]{cursor:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"%3E%3Cdefs%3E%3Cfilter id="s" x="-30%25" y="-30%25" width="160%25" height="160%25"%3E%3CfeDropShadow dx="0" dy="1.5" stdDeviation="1.4" flood-opacity=".28"/%3E%3C/filter%3E%3C/defs%3E%3Cg filter="url(#s)"%3E%3Cpath d="M5 3.5v19.2c0 .6.7.9 1.1.5l4.6-4.6 3.2 7.1c.2.4.6.6 1 .4l2.4-1.1c.4-.2.6-.6.4-1l-3.2-7h6.6c.6 0 .9-.7.5-1.1L6.1 3.1C5.7 2.7 5 3 5 3.5z" fill="#fff" stroke="#161616" stroke-width="1.4" stroke-linejoin="round"/%3E%3Cpath d="M24 1.5l1.6 3.6 3.9.4-2.9 2.6.8 3.8-3.4-2-3.4 2 .8-3.8-2.9-2.6 3.9-.4z" fill="#f8e7a2" stroke="#b8902a" stroke-width="1" stroke-linejoin="round"/%3E%3C/g%3E%3C/svg%3E') 5 3,pointer}
-}
-@media (prefers-reduced-motion:reduce){ .neve{display:none} }
+.botao-laco{position:relative;display:inline-flex}
+.laco-mini{top:-14px;right:-10px;width:34px;transform:rotate(14deg)}
+@media (max-width:560px){ .botao-laco{flex:1 1 140px} .botao-laco .botao{flex:1} }
+/* presentinho no canto da foto */
+.raminho{position:absolute;left:3%;bottom:4%;z-index:4;font-size:2.1rem;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2));transform:rotate(-10deg)}
+/* logos da esteira viram bolinhas de árvore */
+.faixa{padding-top:30px}
+.faixa-trilho li{position:relative}
+.faixa-trilho li::before{content:"";position:absolute;top:-11px;left:50%;width:14px;height:10px;margin-left:-7px;border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,#9c7a2c,#e8cf8a,#9c7a2c);z-index:1}
+.faixa-trilho li::after{content:"";position:absolute;top:-18px;left:50%;width:8px;height:8px;margin-left:-5px;border:1.5px solid var(--ouro);border-radius:50%}
+/* fita bordô com laço no fim dos depoimentos */
+.fita-natal{position:relative;height:14px;margin-top:64px;background:linear-gradient(var(--bordo),#a3263a 50%,var(--bordo))}
+.laco-fita{left:50%;top:-34px;width:92px;margin-left:-46px}
+@media (prefers-reduced-motion:reduce){ .neve{display:none} .pend{animation:none} }
 
 /* Quem prefere menos movimento: sem animações */
 @media (prefers-reduced-motion:reduce){
@@ -754,7 +774,6 @@ section{padding:96px 0}
 
 <!-- ===================== MENU FIXO ===================== -->
 <header class="topo">
-  <div class="luzinhas" id="luzinhas" aria-hidden="true"></div><!-- NATAL: cordão de luzinhas -->
   <div class="barra vidro">
     <a class="logo" href="#inicio" aria-label="Duane Cardoso, voltar ao início" data-i18n-attr="aria-label:a-logo">
       Duane Cardoso
@@ -790,6 +809,8 @@ section{padding:96px 0}
 <!-- ===================== 1. CAPA ===================== -->
 <section class="capa" id="inicio" data-natal aria-labelledby="nome-principal">
   <div class="neve" id="neve" aria-hidden="true"></div><!-- NATAL: neve -->
+  <div class="guirlanda" id="guirlanda" aria-hidden="true"></div><!-- NATAL: guirlanda -->
+  <div class="pendentes" aria-hidden="true"><span class="pend p1"></span><span class="pend p2"></span><span class="pend p3"></span><span class="pend p4"></span></div><!-- NATAL: bolinhas nas pontas -->
   <div class="container capa-grade">
     <div class="capa-texto">
       <span class="ilha"><i aria-hidden="true"></i><span data-i18n="ilha">disponível para novas marcas</span></span>
@@ -798,23 +819,25 @@ section{padding:96px 0}
       <!-- APRESENTAÇÃO (até 3 linhas) -->
       <p class="bio" data-i18n="bio"><strong>UGC creator de conversão.</strong> Do primeiro segundo à decisão de compra, cada detalhe pensado para conectar, envolver e converter.</p>
       <div class="acoes">
-        <a class="botao botao-principal" href="#contato" data-i18n="bt-falar">Falar comigo</a>
+        <span class="botao-laco"><a class="botao botao-principal" href="#contato" data-i18n="bt-falar">Falar comigo</a><svg class="laco laco-mini" viewBox="0 0 80 56" aria-hidden="true"><path d="M40 26C30 10 9 6 9 19s21 11 31 7z" fill="#8e1b2a"/><path d="M40 26c10-16 31-20 31-7S50 30 40 26z" fill="#8e1b2a"/><path d="M40 26C32 15 18 12 17 18M40 26c8-11 22-14 23-8" fill="none" stroke="#5e0f1a" stroke-width="1.6"/><path d="M40 26 29 52l7-2 4 6zM40 26l11 26-7-2-4 6z" fill="#741522"/><rect x="34" y="20" width="12" height="12" rx="4" fill="#a3263a"/></svg></span><!-- NATAL: lacinho no botão -->
         <a class="botao botao-claro" href="#trabalhos" data-i18n="bt-trabalhos">Ver os trabalhos</a>
       </div>
     </div>
 
     <div class="palco">
-      <span class="app flutua f1 c-manteiga" aria-hidden="true">🎁</span><!-- NATAL: antes 🎬 -->
-      <span class="app flutua f2 c-rosa-claro" aria-hidden="true">🎄</span><!-- NATAL: antes 💄 -->
-      <span class="app flutua f3 c-branco" aria-hidden="true">⭐</span><!-- NATAL: antes ✨ -->
-      <span class="selo" aria-hidden="true"><svg class="gorro" viewBox="0 0 64 52" aria-hidden="true"><path d="M8 40C14 20 28 8 46 6c6 0 10 6 9 14l-3 12z" fill="#d74f73"/><path d="M46 6c6 0 10 6 9 14" fill="none" stroke="#b23a5c" stroke-width="2"/><rect x="2" y="34" width="56" height="13" rx="6.5" fill="#fffcf7"/><circle cx="54" cy="24" r="7" fill="#fffcf7"/></svg><!-- NATAL: gorrinho -->UGC<br>creator</span>
+      <span class="app flutua f1 c-manteiga" aria-hidden="true">🎬</span>
+      <span class="app flutua f2 c-rosa-claro" aria-hidden="true">💄</span>
+      <span class="app flutua f3 c-branco" aria-hidden="true">✨</span>
+      <span class="selo" aria-hidden="true">UGC<br>creator</span>
       <figure class="janela" style="margin:0">
+        <svg class="laco laco-foto" viewBox="0 0 80 56" aria-hidden="true"><path d="M40 26C30 10 9 6 9 19s21 11 31 7z" fill="#8e1b2a"/><path d="M40 26c10-16 31-20 31-7S50 30 40 26z" fill="#8e1b2a"/><path d="M40 26C32 15 18 12 17 18M40 26c8-11 22-14 23-8" fill="none" stroke="#5e0f1a" stroke-width="1.6"/><path d="M40 26 29 52l7-2 4 6zM40 26l11 26-7-2-4 6z" fill="#741522"/><rect x="34" y="20" width="12" height="12" rx="4" fill="#a3263a"/></svg><!-- NATAL: laço na foto -->
         <div class="janela-barra" aria-hidden="true"><i style="background:#d74f73"></i><i style="background:#f8e7a2"></i><i style="background:#ce96a5"></i><b>duane.jpg</b></div>
         <div class="janela-foto">
           <!-- FOTO DA CAPA: arquivo fotos/capa-hd.webp (vertical 4:5, 900x1125). Para trocar, substitua o arquivo mantendo o nome. -->
           <img src="fotos/capa-hd.webp" alt="Duane Cardoso segurando um celular, em estúdio de fundo claro" data-i18n-attr="alt:a-capa" width="900" height="1125" decoding="async" fetchpriority="high">
         </div>
       </figure>
+      <span class="raminho" aria-hidden="true">🎁</span><!-- NATAL: presentinho -->
       <div class="post-it" aria-hidden="true" data-i18n="postit"><small>agenda de dezembro</small>reserve sua campanha de fim de ano 🎄</div><!-- NATAL: antes "lembrete / roteiro aprovado antes de gravar ✓" -->
       <!-- Os três números da capa vêm do array "metricas" no script -->
       <ul class="notifs" id="numeros-capa" aria-label="Meus números" data-i18n-attr="aria-label:a-numeros"></ul>
@@ -972,6 +995,7 @@ section{padding:96px 0}
     <h3 class="subtitulo revelar" data-i18n="sub-marcas">O que dizem as marcas</h3>
     <div class="notificacoes" id="depoimentos"></div>
   </div>
+  <div class="fita-natal" aria-hidden="true"><svg class="laco laco-fita" viewBox="0 0 80 56" aria-hidden="true"><path d="M40 26C30 10 9 6 9 19s21 11 31 7z" fill="#8e1b2a"/><path d="M40 26c10-16 31-20 31-7S50 30 40 26z" fill="#8e1b2a"/><path d="M40 26C32 15 18 12 17 18M40 26c8-11 22-14 23-8" fill="none" stroke="#5e0f1a" stroke-width="1.6"/><path d="M40 26 29 52l7-2 4 6zM40 26l11 26-7-2-4 6z" fill="#741522"/><rect x="34" y="20" width="12" height="12" rx="4" fill="#a3263a"/></svg></div><!-- NATAL: fita com laço -->
 </section>
 
 <!-- ===================== 7. BORA CRIAR JUNTOS ===================== -->
@@ -984,7 +1008,7 @@ section{padding:96px 0}
     </div>
     <div class="contato-grade">
       <div class="alerta revelar">
-        <svg class="laco" viewBox="0 0 80 60" aria-hidden="true"><path d="M40 30C30 12 8 8 8 22s22 12 32 8z" fill="#d74f73"/><path d="M40 30c10-18 32-22 32-8S50 34 40 30z" fill="#d74f73"/><path d="M40 30 28 56l8-2 4 6zM40 30l12 26-8-2-4 6z" fill="#b23a5c"/><circle cx="40" cy="30" r="7" fill="#f8e7a2"/></svg><!-- NATAL: laço de presente -->
+        <svg class="laco laco-cartao" viewBox="0 0 80 56" aria-hidden="true"><path d="M40 26C30 10 9 6 9 19s21 11 31 7z" fill="#8e1b2a"/><path d="M40 26c10-16 31-20 31-7S50 30 40 26z" fill="#8e1b2a"/><path d="M40 26C32 15 18 12 17 18M40 26c8-11 22-14 23-8" fill="none" stroke="#5e0f1a" stroke-width="1.6"/><path d="M40 26 29 52l7-2 4 6zM40 26l11 26-7-2-4 6z" fill="#741522"/><rect x="34" y="20" width="12" height="12" rx="4" fill="#a3263a"/></svg><!-- NATAL: laço no formulário -->
         <!-- Ao enviar, este formulário abre o WhatsApp da Duane com nome, e-mail e mensagem já escritos
              (número em "whatsappNumero" no script). Se quiser receber também por e-mail,
              coloque o endereço do seu Formspree (ou similar) no atributo action abaixo. -->
@@ -2183,19 +2207,29 @@ gradeDestaques.addEventListener("scroll", () => {
   pontos.querySelectorAll("span").forEach((s, i) => s.classList.toggle("ativo", i === atual));
 }, { passive: true });
 
-/* ---------- NATAL: neve na capa e luzinhas no menu ---------- */
+
+/* ---------- NATAL: guirlanda e floquinhos de neve ---------- */
 (function natal() {
-  const cores = ["#f8e7a2", "#d74f73", "#ce96a5", "#e8c766"];
-  const luz = document.getElementById("luzinhas");
-  if (luz) luz.innerHTML = Array.from({ length: 18 }, (_, i) =>
-    `<span style="--c:${cores[i % cores.length]};--d:${(i % 5) * .45}s;--y:${8 + Math.round(Math.sin(i / 17 * Math.PI) * 7)}px"></span>`).join("");
+  const g = document.getElementById("guirlanda");
+  if (g) {
+    const largura = 1200, passo = 22, partes = [];
+    for (let x = -10; x < largura + 10; x += passo) {
+      const y = 14 + Math.sin(x / 70) * 3;
+      for (let k = 0; k < 5; k++) {
+        const a = (k * 72 + x * 3) * Math.PI / 180, c = 13 + (k % 2) * 4;
+        partes.push(`<path d="M${x} ${y.toFixed(1)}l${(Math.cos(a) * c).toFixed(1)} ${(Math.sin(a) * c * .55).toFixed(1)}" stroke="${k % 2 ? "#4d6b53" : "#2f4636"}" stroke-width="2.2" stroke-linecap="round"/>`);
+      }
+      if ((x / passo) % 3 === 1) partes.push(`<circle cx="${x + 4}" cy="${(y + 5).toFixed(1)}" r="2.6" fill="#a3263a"/><circle cx="${x + 8}" cy="${(y + 2).toFixed(1)}" r="2.2" fill="#8e1b2a"/>`);
+    }
+    const lacos = [];
+    for (let x = 60; x < largura; x += 210) lacos.push(`<g transform="translate(${x} 8) scale(.42)"><path d="M40 26C30 10 9 6 9 19s21 11 31 7zM40 26c10-16 31-20 31-7S50 30 40 26z" fill="#8e1b2a"/><path d="M40 26 29 52l7-2 4 6zM40 26l11 26-7-2-4 6z" fill="#741522"/><rect x="34" y="20" width="12" height="12" rx="4" fill="#a3263a"/></g>`);
+    g.innerHTML = `<svg viewBox="0 0 ${largura} 40" preserveAspectRatio="none">${partes.join("")}${lacos.join("")}</svg>`;
+  }
   const neve = document.getElementById("neve");
   if (!neve || reduzirMovimento) return;
-  const qtd = window.innerWidth < 600 ? 22 : 45;
-  neve.innerHTML = Array.from({ length: qtd }, () => {
-    const t = 2 + Math.random() * 4;
-    return `<i style="left:${(Math.random() * 100).toFixed(1)}%;width:${t.toFixed(1)}px;height:${t.toFixed(1)}px;animation-duration:${(9 + Math.random() * 10).toFixed(1)}s;animation-delay:-${(Math.random() * 18).toFixed(1)}s;--vento:${Math.round(Math.random() * 60 - 20)}px"></i>`;
-  }).join("");
+  const qtd = window.innerWidth < 600 ? 14 : 28;
+  neve.innerHTML = Array.from({ length: qtd }, () =>
+    `<i style="left:${(Math.random() * 100).toFixed(1)}%;font-size:${(9 + Math.random() * 11).toFixed(0)}px;animation-duration:${(12 + Math.random() * 12).toFixed(1)}s;animation-delay:-${(Math.random() * 22).toFixed(1)}s;--vento:${Math.round(Math.random() * 60 - 20)}px">❄</i>`).join("");
 })();
 
 /* ---------- Ano automático no rodapé ---------- */
