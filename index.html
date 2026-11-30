@@ -731,6 +731,39 @@ section{padding:96px 0}
 }
 @media (prefers-reduced-motion:reduce){ .neve{display:none} }
 
+/* NATAL vermelho e dourado (por cima da decoração de Natal acima) */
+:root{--natal:#c8102e;--natal-escuro:#8e0b20;--ouro:#c9a24a;--ouro-claro:#f3d98b}
+.natal-vermelho{background:linear-gradient(160deg,#e23a4f,var(--natal))!important;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px -6px rgba(200,16,46,.6)}
+.natal-ouro{background:linear-gradient(160deg,var(--ouro-claro),var(--ouro))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 14px -6px rgba(156,122,44,.6)}
+.faixa-bf{background:linear-gradient(90deg,var(--natal-escuro),var(--natal) 50%,var(--natal-escuro))}
+.faixa-bf::before,.faixa-bf::after{content:"🎀";font-size:1rem}
+.bf-selo{background:linear-gradient(160deg,var(--ouro-claro),var(--ouro));color:#5a0a16}
+.bf-link{color:var(--ouro-claro)}
+.selo{background:var(--natal);box-shadow:0 0 0 3px var(--ouro-claro),0 10px 24px -8px rgba(200,16,46,.6)}
+.post-it{background:linear-gradient(160deg,#fff7e0,var(--ouro-claro));border-top:6px solid var(--natal)}
+.presente{position:absolute;left:4%;bottom:-2%;z-index:4;width:78px;transform:rotate(-8deg);filter:drop-shadow(0 10px 14px rgba(0,0,0,.25));animation:boiar 5s ease-in-out infinite}
+.neve i{background:none!important;box-shadow:none!important;width:auto!important;height:auto!important;opacity:.95!important;color:var(--ouro);line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.15)}
+.neve i:nth-child(3n){color:var(--natal);opacity:.7!important}
+.neve i:nth-child(4n){color:#b8c4d6}
+.enfeites{position:absolute;left:0;right:0;top:calc(var(--faixa-bf) + 74px);height:260px;pointer-events:none;z-index:0}
+.bola{position:absolute;top:0;width:2px;background:linear-gradient(var(--ouro),var(--ouro-claro));transform-origin:top center;animation:balancar 4s ease-in-out infinite}
+.bola::after{content:"";position:absolute;left:50%;bottom:-26px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 3px,transparent 4px),radial-gradient(circle at 35% 35%,#ff4d63,var(--natal) 60%,var(--natal-escuro));box-shadow:0 6px 12px -4px rgba(0,0,0,.3)}
+.bola::before{content:"";position:absolute;left:50%;bottom:-2px;width:10px;height:6px;margin-left:-5px;border-radius:2px;background:var(--ouro)}
+.bola.b2::after,.bola.b4::after{background:radial-gradient(circle at 35% 30%,#fff 0 3px,transparent 4px),radial-gradient(circle at 35% 35%,var(--ouro-claro),var(--ouro) 60%,#9c7a2c)}
+.b1{left:45%;height:70px}.b2{left:49%;height:40px;animation-delay:-1.3s}.b3{left:94%;height:90px;animation-delay:-2.1s}.b4{left:97.5%;height:55px;animation-delay:-.7s}
+@keyframes balancar{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
+@media (max-width:860px){ .b1{left:82%;height:45px}.b2{left:90%;height:25px}.b3,.b4{display:none} .presente{width:60px;left:auto;right:6%;bottom:auto;top:58%} }
+#contato .alerta{border:2px solid var(--ouro-claro)}
+#contato .alerta > form,#contato .alerta > .confirmacao{position:relative;z-index:1}
+#contato .alerta::before,#contato .alerta::after{z-index:0}
+#contato .alerta h3,#contato .alerta .sub{text-shadow:0 0 6px #fff,0 0 2px #fff}
+#contato .alerta::before{background:linear-gradient(90deg,var(--natal),#e23a4f,var(--natal));width:14px;opacity:.9}
+#contato .alerta::after{content:"";position:absolute;left:0;right:0;top:12px;height:12px;background:linear-gradient(var(--natal),#e23a4f,var(--natal));opacity:.9;pointer-events:none}
+.laco{width:88px;top:-34px;right:20px}
+.titulo-secao .rotulo-sec::before{content:"🎁";width:auto;height:auto;background:none;box-shadow:none;border-radius:0;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){ .enfeites .bola{animation:none} }
+
+
 /* Quem prefere menos movimento: sem animações */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -790,6 +823,9 @@ section{padding:96px 0}
 <!-- ===================== 1. CAPA ===================== -->
 <section class="capa" id="inicio" data-natal aria-labelledby="nome-principal">
   <div class="neve" id="neve" aria-hidden="true"></div><!-- NATAL: neve -->
+  <div class="enfeites" aria-hidden="true"><!-- NATAL: bolas penduradas -->
+    <span class="bola b1"></span><span class="bola b2"></span><span class="bola b3"></span><span class="bola b4"></span>
+  </div>
   <div class="container capa-grade">
     <div class="capa-texto">
       <span class="ilha"><i aria-hidden="true"></i><span data-i18n="ilha">disponível para novas marcas</span></span>
@@ -804,10 +840,10 @@ section{padding:96px 0}
     </div>
 
     <div class="palco">
-      <span class="app flutua f1 c-manteiga" aria-hidden="true">🎁</span><!-- NATAL: antes 🎬 -->
-      <span class="app flutua f2 c-rosa-claro" aria-hidden="true">🎄</span><!-- NATAL: antes 💄 -->
-      <span class="app flutua f3 c-branco" aria-hidden="true">⭐</span><!-- NATAL: antes ✨ -->
-      <span class="selo" aria-hidden="true"><svg class="gorro" viewBox="0 0 64 52" aria-hidden="true"><path d="M8 40C14 20 28 8 46 6c6 0 10 6 9 14l-3 12z" fill="#d74f73"/><path d="M46 6c6 0 10 6 9 14" fill="none" stroke="#b23a5c" stroke-width="2"/><rect x="2" y="34" width="56" height="13" rx="6.5" fill="#fffcf7"/><circle cx="54" cy="24" r="7" fill="#fffcf7"/></svg><!-- NATAL: gorrinho -->UGC<br>creator</span>
+      <span class="app flutua f1 natal-vermelho" aria-hidden="true">🎁</span><!-- NATAL: antes 🎬 -->
+      <span class="app flutua f2 natal-ouro" aria-hidden="true">🎀</span><!-- NATAL: antes 💄 -->
+      <span class="app flutua f3 natal-vermelho" aria-hidden="true">⭐</span><!-- NATAL: antes ✨ -->
+      <span class="selo" aria-hidden="true"><svg class="gorro" viewBox="0 0 64 52" aria-hidden="true"><path d="M8 40C14 20 28 8 46 6c6 0 10 6 9 14l-3 12z" fill="#c8102e"/><path d="M46 6c6 0 10 6 9 14" fill="none" stroke="#8e0b20" stroke-width="2"/><rect x="2" y="34" width="56" height="13" rx="6.5" fill="#fff"/><circle cx="54" cy="24" r="7" fill="#fff"/></svg><!-- NATAL: gorrinho -->UGC<br>creator</span>
       <figure class="janela" style="margin:0">
         <div class="janela-barra" aria-hidden="true"><i style="background:#d74f73"></i><i style="background:#f8e7a2"></i><i style="background:#ce96a5"></i><b>duane.jpg</b></div>
         <div class="janela-foto">
@@ -815,6 +851,7 @@ section{padding:96px 0}
           <img src="fotos/capa-hd.webp" alt="Duane Cardoso segurando um celular, em estúdio de fundo claro" data-i18n-attr="alt:a-capa" width="900" height="1125" decoding="async" fetchpriority="high">
         </div>
       </figure>
+      <svg class="presente" viewBox="0 0 80 80" aria-hidden="true"><!-- NATAL: presente --><rect x="8" y="30" width="64" height="44" rx="4" fill="#c8102e"/><rect x="4" y="20" width="72" height="16" rx="4" fill="#a50d26"/><rect x="34" y="20" width="12" height="54" fill="#d9b35a"/><path d="M40 20C30 4 14 6 18 16s22 4 22 4zM40 20c10-16 26-14 22-4s-22 4-22 4z" fill="#d9b35a" stroke="#9c7a2c" stroke-width="1.5"/></svg>
       <div class="post-it" aria-hidden="true" data-i18n="postit"><small>agenda de dezembro</small>reserve sua campanha de fim de ano 🎄</div><!-- NATAL: antes "lembrete / roteiro aprovado antes de gravar ✓" -->
       <!-- Os três números da capa vêm do array "metricas" no script -->
       <ul class="notifs" id="numeros-capa" aria-label="Meus números" data-i18n-attr="aria-label:a-numeros"></ul>
@@ -984,7 +1021,7 @@ section{padding:96px 0}
     </div>
     <div class="contato-grade">
       <div class="alerta revelar">
-        <svg class="laco" viewBox="0 0 80 60" aria-hidden="true"><path d="M40 30C30 12 8 8 8 22s22 12 32 8z" fill="#d74f73"/><path d="M40 30c10-18 32-22 32-8S50 34 40 30z" fill="#d74f73"/><path d="M40 30 28 56l8-2 4 6zM40 30l12 26-8-2-4 6z" fill="#b23a5c"/><circle cx="40" cy="30" r="7" fill="#f8e7a2"/></svg><!-- NATAL: laço de presente -->
+        <svg class="laco" viewBox="0 0 80 60" aria-hidden="true"><defs><linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d98b"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#9c7a2c"/></linearGradient></defs><path d="M40 30C30 12 8 8 8 22s22 12 32 8z" fill="#c8102e"/><path d="M40 30c10-18 32-22 32-8S50 34 40 30z" fill="#c8102e"/><path d="M40 30C32 17 17 14 16 21" fill="none" stroke="#8e0b20" stroke-width="2"/><path d="M40 30c8-13 23-16 24-9" fill="none" stroke="#8e0b20" stroke-width="2"/><path d="M40 30 28 56l8-2 4 6zM40 30l12 26-8-2-4 6z" fill="#a50d26"/><circle cx="40" cy="30" r="7" fill="url(#ouro)"/></svg><!-- NATAL: laço de presente -->
         <!-- Ao enviar, este formulário abre o WhatsApp da Duane com nome, e-mail e mensagem já escritos
              (número em "whatsappNumero" no script). Se quiser receber também por e-mail,
              coloque o endereço do seu Formspree (ou similar) no atributo action abaixo. -->
@@ -2185,16 +2222,16 @@ gradeDestaques.addEventListener("scroll", () => {
 
 /* ---------- NATAL: neve na capa e luzinhas no menu ---------- */
 (function natal() {
-  const cores = ["#f8e7a2", "#d74f73", "#ce96a5", "#e8c766"];
+  const cores = ["#c8102e", "#f3d98b", "#e23a4f", "#c9a24a"];
   const luz = document.getElementById("luzinhas");
   if (luz) luz.innerHTML = Array.from({ length: 18 }, (_, i) =>
     `<span style="--c:${cores[i % cores.length]};--d:${(i % 5) * .45}s;--y:${8 + Math.round(Math.sin(i / 17 * Math.PI) * 7)}px"></span>`).join("");
   const neve = document.getElementById("neve");
   if (!neve || reduzirMovimento) return;
-  const qtd = window.innerWidth < 600 ? 22 : 45;
+  const qtd = window.innerWidth < 600 ? 16 : 32;
   neve.innerHTML = Array.from({ length: qtd }, () => {
-    const t = 2 + Math.random() * 4;
-    return `<i style="left:${(Math.random() * 100).toFixed(1)}%;width:${t.toFixed(1)}px;height:${t.toFixed(1)}px;animation-duration:${(9 + Math.random() * 10).toFixed(1)}s;animation-delay:-${(Math.random() * 18).toFixed(1)}s;--vento:${Math.round(Math.random() * 60 - 20)}px"></i>`;
+    const t = 10 + Math.random() * 12;
+    return `<i style="left:${(Math.random() * 100).toFixed(1)}%;font-size:${t.toFixed(0)}px;animation-duration:${(9 + Math.random() * 10).toFixed(1)}s;animation-delay:-${(Math.random() * 18).toFixed(1)}s;--vento:${Math.round(Math.random() * 60 - 20)}px">❄</i>`;
   }).join("");
 })();
 
