@@ -95,7 +95,7 @@ section{padding:96px 0}
 
 /* ===================== MENU FIXO ===================== */
 .topo{position:fixed;top:calc(var(--faixa-bf) + 10px);left:0;right:0;z-index:100;padding:0 12px}
-/* Faixa da Black Friday */
+/* Faixa com contagem regressiva (Natal) */
 .faixa-bf{position:fixed;top:0;left:0;right:0;height:var(--faixa-bf);z-index:110;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 12px;background:var(--marrom);color:#fff;font-size:.86rem;white-space:nowrap;overflow:hidden}
 .bf-selo{background:var(--manteiga);color:var(--marrom);font-size:.66rem;font-weight:800;letter-spacing:.14em;padding:4px 11px;border-radius:999px}
 .faixa-bf strong{font-weight:700}
@@ -713,11 +713,11 @@ section{padding:96px 0}
 <a class="pular" href="#conteudo" data-i18n="pular">Pular para o conteúdo</a>
 
 <!-- ===================== FAIXA DA BLACK FRIDAY (contagem automática) ===================== -->
-<div class="faixa-bf" role="region" aria-label="Black Friday">
-  <span class="bf-selo">BLACK FRIDAY</span>
-  <strong id="bf-contagem">Faltam dias pra Black Friday</strong>
+<div class="faixa-bf" role="region" aria-label="Natal">
+  <span class="bf-selo" data-i18n="bf-selo">🎄 NATAL</span>
+  <strong id="bf-contagem">Faltam dias pro Natal</strong>
   <span class="bf-sep" aria-hidden="true">·</span>
-  <span class="bf-extra" data-i18n="bf-extra">conteúdo UGC que vende no dia</span>
+  <span class="bf-extra" data-i18n="bf-extra">conteúdo UGC pras campanhas de fim de ano</span>
   <a class="bf-link" href="#contato"><span class="bf-longo" data-i18n="bf-longo">reservar agenda</span><span class="bf-curto" data-i18n="bf-curto">reservar</span>&nbsp;→</a>
 </div>
 
@@ -1529,7 +1529,8 @@ const traducoes = {
   "lb-kmarca": "Brand name",
   "bt-quero": "Send it to me",
   "bt-agora-nao": "Not now",
-  "bf-extra": "UGC content that sells on the day",
+  "bf-selo": "🎄 CHRISTMAS",
+  "bf-extra": "UGC content for your holiday campaigns",
   "bf-longo": "book your slot",
   "bf-curto": "book"
 };
@@ -1596,21 +1597,16 @@ function atualizarRelogio() {
 }
 setInterval(atualizarRelogio, 15000);
 
-/* ---------- Contagem para a Black Friday (sexta depois da 4ª quinta de novembro) ---------- */
-function dataBlackFriday(ano) {
-  const diaSemana = new Date(ano, 10, 1).getDay();
-  const primeiraQuinta = 1 + ((4 - diaSemana + 7) % 7);
-  return new Date(ano, 10, primeiraQuinta + 22);
-}
+/* ---------- Contagem regressiva para o Natal (25 de dezembro) ---------- */
 function atualizarBlackFriday() {
   const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
-  let bf = dataBlackFriday(hoje.getFullYear());
-  if (hoje > bf) bf = dataBlackFriday(hoje.getFullYear() + 1);
-  const dias = Math.round((bf - hoje) / 86400000);
+  let natal = new Date(hoje.getFullYear(), 11, 25);
+  if (hoje > natal) natal = new Date(hoje.getFullYear() + 1, 11, 25);
+  const dias = Math.round((natal - hoje) / 86400000);
   document.getElementById("bf-contagem").textContent =
-    dias === 0 ? tr("É hoje! Black Friday", "Black Friday is today!") :
-    dias === 1 ? tr("Falta 1 dia pra Black Friday", "1 day to Black Friday") :
-    tr(`Faltam ${dias} dias pra Black Friday`, `${dias} days to Black Friday`);
+    dias === 0 ? tr("Feliz Natal! 🎄", "Merry Christmas! 🎄") :
+    dias === 1 ? tr("Falta 1 dia pro Natal", "1 day to Christmas") :
+    tr(`Faltam ${dias} dias pro Natal`, `${dias} days to Christmas`);
 }
 
 /* ---------- Faixa de marcas (não muda com o idioma) ---------- */
